@@ -3,6 +3,8 @@ package mx.unam.heuristicas.jssp.wsa;
 import java.util.Collections;
 import java.util.List;
 
+import mx.unam.heuristicas.jssp.util.DoublePrecision;
+
 public final class PoblacionWsa<S> {
 
     private final List<Lobo<S>> lobos;
@@ -13,19 +15,16 @@ public final class PoblacionWsa<S> {
      * @param lobos lobos que forman la población
      */
     public PoblacionWsa(
-            List<Lobo<S>> lobos
-    ) {
+            List<Lobo<S>> lobos) {
 
         if (lobos == null || lobos.isEmpty()) {
             throw new IllegalArgumentException(
-                    "La población debe contener al menos un lobo."
-            );
+                    "La población debe contener al menos un lobo.");
         }
 
         if (lobos.stream().anyMatch(lobo -> lobo == null)) {
             throw new IllegalArgumentException(
-                    "La población no puede contener lobos nulos."
-            );
+                    "La población no puede contener lobos nulos.");
         }
 
         this.lobos = List.copyOf(lobos);
@@ -61,7 +60,9 @@ public final class PoblacionWsa<S> {
         for (Lobo<S> lobo : lobos) {
 
             if (mejor == null
-                    || lobo.costo() < mejor.costo()) {
+                    || DoublePrecision.lessThan(
+                            lobo.costo(),
+                            mejor.costo())) {
 
                 mejor = lobo;
             }
